@@ -107,6 +107,14 @@ class BSplineBasis:
         """
         return float(self.knots.flat[-self.order])
 
+    def domain(self) -> tuple[float, float]:
+        """Get the parametric domain as a tuple *(start, end)*.
+
+        :return: Parametric domain
+        :rtype: (float, float)
+        """
+        return (self.start(), self.end())
+
     def greville_all(self) -> FloatArray:
         """Fetch all greville points, also known as knot averages:
 
